@@ -1,0 +1,264 @@
+/* --- styles.css --- */
+:root {
+    --primary-color: #2c3e50; /* Dark Blue */
+    --secondary-color: #e67e22; /* Orange - IRCTC accent */
+    --success-color: #27ae60; /* Green */
+    --danger-color: #e74c3c; /* Red */
+    --light-bg: #f4f7f6;
+    --card-bg: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    /* --- FULL BACKGROUND IMAGE & OVERLAY FIX (change 'train1.png' to your file name) --- */
+    background: url('train1.png') no-repeat center center fixed;
+    background-size: cover;
+    
+    /* Optional: Add a subtle color overlay to darken the image slightly for better contrast */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('train1.png');
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    /* --- END BACKGROUND IMAGE FIX --- */
+
+    color: var(--primary-color);
+    line-height: 1.6;
+}
+
+/* Header & Navigation */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+nav a:hover, nav a.active {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- styles.css --- */
+/* ... (existing styles above) ... */
+
+/* Main Content Area */
+main {
+    max-width: 900px;
+    /* FIX: Align content to the RIGHT side of the viewport */
+    margin: 30px 5% 30px auto; 
+    padding: 0 20px;
+}
+
+.auth-container, .page-card {
+    /* FIX: Make cards fully opaque white for maximum readability against the image */
+    background-color: var(--card-bg); 
+    padding: 30px;
+    border-radius: 8px;
+    /* Stronger shadow to clearly separate the card from the background */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3); 
+    margin-bottom: 25px;
+}
+
+.auth-container {
+    max-width: 450px;
+    /* Adjust margin for right alignment of the auth card as well */
+    margin: 50px 5% 50px auto; 
+}
+
+h1, h2, h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+h4 {
+    color: var(--secondary-color);
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+/* Form Elements */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-group input[type="text"], 
+.input-group input[type="password"],
+.input-group input[type="email"],
+.input-group input[type="number"],
+.input-group input[type="date"],
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus, .input-group select:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+}
+
+/* Inline Options (Radio/Checkbox) */
+.input-group .inline-label {
+    display: inline;
+    font-weight: normal;
+    margin-right: 15px;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    text-decoration: none; 
+    display: inline-block;
+}
+
+.btn.primary {
+    background-color: var(--secondary-color);
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn.primary:hover {
+    background-color: #d35400; 
+}
+
+.btn.secondary {
+    background-color: #bdc3c7; 
+    color: var(--primary-color);
+    width: auto;
+}
+
+.btn.secondary:hover {
+    background-color: #95a5a6;
+}
+
+/* Train Card & Results */
+.train-card {
+    border: 1px solid #eee;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fcfcfc;
+}
+
+.train-classes {
+    min-width: 300px;
+    text-align: right;
+}
+
+.class-option {
+    padding: 5px 10px;
+    border: 1px solid var(--success-color);
+    color: var(--success-color);
+    margin-left: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.2s;
+}
+
+.class-option.selected {
+    background-color: var(--success-color);
+    color: white;
+}
+
+/* Validation Feedback */
+.validation-feedback {
+    display: block;
+    font-size: 0.9em;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    font-weight: normal;
+    color: var(--danger-color);
+}
+
+/* Passenger & Summary */
+.passenger-block {
+    border: 1px solid #eee;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.fare-summary, .ticket-summary {
+    background-color: #ecf0f1;
+    padding: 20px;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+.ticket-display h4 {
+    color: var(--success-color);
+}
+
+/* --- INTERACTIVE FLOW STEP STYLES --- */
+
+.flow-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.step-indicator {
+    font-weight: normal;
+    color: #95a5a6; 
+    font-size: 1.1em;
+    padding: 0 5px;
+}
+
+.active-step-indicator {
+    font-weight: bold;
+    color: var(--secondary-color); 
+    font-size: 1.1em;
+}
+
+.flow-step {
+    display: none; 
+}
+#step-search {
+    display: block;
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rail-Link - Train Ticket Booking</title>
+    <link rel="stylesheet" href="login.css"> 
+</head>
+<body>
+    <header>
+        <div class="logo">ZRCTC </div>
+        <nav>
+            <a href="#search" class="active">Book Ticket</a>
+            <a href="#register">Register</a>
+            <a href="#login">Login</a>
+            <a href="#display">My Ticket</a>
+        </nav>
+    </header>
+
+    <main>
+        
+        <div id="register" class="auth-container" style="display: none;">
+            <h2>Register New Account</h2>
+            <form id="register-form">
+                <div class="input-group"><label for="reg-username">Username:</label><input type="text" id="reg-username" required></div>
+                <div class="input-group"><label for="reg-email">Email:</label><input type="email" id="reg-email" required></div>
+                <div class="input-group"><label for="reg-password">Password:</label><input type="password" id="reg-password" required></div>
+                <div class="input-group"><label for="reg-confirm-password">Confirm Password:</label><input type="password" id="reg-confirm-password" required></div>
+                <div class="input-group"><label for="reg-mobile">Mobile Number:</label><input type="text" id="reg-mobile" required placeholder="10 digits"></div>
+                <button type="submit" class="btn primary">Register</button>
+            </form>
+        </div>
+
+        <div id="login" class="auth-container" style="display: none;">
+            <h2>Login to Rail-Link</h2>
+            <form id="login-form">
+                <div class="input-group"><label for="login-username">Username/Email:</label><input type="text" id="login-username" required></div>
+                <div class="input-group"><label for="login-password">Password:</label><input type="password" id="login-password" required></div>
+                <button type="submit" class="btn primary">Login</button>
+            </form>
+        </div>
+        
+        <div id="display" class="page-card ticket-display" style="display: none;">
+            <h2>✅ Booking Confirmed!</h2>
+            <div class="ticket-summary">
+                <h4>PNR: <span id="disp-pnr"></span></h4>
+                <p>Train: <strong id="disp-train"></strong></p>
+                <p>Date: <strong id="disp-date">Today's Date (Mock)</strong></p>
+                <p>Passengers: <strong id="disp-passengers"></strong></p>
+                <p>Amount Paid: ₹ <strong id="disp-amount"></strong></p>
+            </div>
+            <a href="#search" class="btn primary" style="margin-top: 20px;">Book Another Ticket</a>
+        </div>
+
+
+        <div id="search" class="page-card">
+            
+            <div class="flow-header">
+                <span id="step-1" class="active-step-indicator">1. Search</span> &rarr;
+                <span id="step-2" class="step-indicator">2. Select Train</span> &rarr;
+                <span id="step-3" class="step-indicator">3. Passenger Details</span> &rarr;
+                <span id="step-4" class="step-indicator">4. Payment</span>
+            </div>
+
+            <section id="step-search" class="flow-step">
+                <h2>1. Find Your Train</h2>
+                <form id="search-form">
+                    <div class="input-group"><label for="search-from">From Station Code:</label><input type="text" id="search-from" placeholder="e.g., NDLS" required></div>
+                    <div class="input-group"><label for="search-to">To Station Code:</label><input type="text" id="search-to" placeholder="e.g., LTT" required></div>
+                    <div class="input-group"><label for="search-date">Date of Journey:</label><input type="date" id="search-date" required></div>
+                    <div class="input-group"><label for="search-class">Class:</label><select id="search-class"><option value="ALL">All Classes</option><option value="3A">AC 3 Tier</option><option value="SL">Sleeper</option></select></div>
+                    <button type="submit" class="btn primary">Search Trains</button>
+                </form>
+            </section>
+            
+            <section id="step-results" class="flow-step" style="display: none;">
+                <button class="btn secondary back-btn" data-step="1"> &larr; Back to Search</button>
+                <h2>2. Select Train & Class</h2>
+                <div id="train-list">
+                    </div>
+                <p id="no-results" style="text-align: center; display: none;">No trains found for this route.</p>
+                </section>
+
+            <section id="step-book" class="flow-step" style="display: none;">
+                <button class="btn secondary back-btn" data-step="2"> &larr; Back to Results</button>
+                <h2>3. Passenger Details</h2>
+                <p>Selected Train: <strong><span id="train-details"></span></strong></p>
+                <form id="booking-form">
+                    
+                    <h3 style="margin-top: 20px;">Contact & Destination</h3>
+                    <div class="input-group"><label for="book-mobile">Mobile Number:</label><input type="text" id="book-mobile" required placeholder="10 digits"></div>
+                    <div class="input-group"><label for="book-address">Destination Address:</label><input type="text" id="book-address" required placeholder="Min 10 characters"></div>
+
+                    <h3 style="margin-top: 30px;">Passenger Information</h3>
+                    <div id="passenger-inputs">
+                        </div>
+                    
+                    <button type="button" id="add-passenger" class="btn secondary">+ Add Passenger (Max 6)</button>
+                    
+                    <div class="fare-summary">
+                        <h3>Fare Summary</h3>
+                        <p>Base Fare: ₹ <span id="base-fare">0.00</span></p>
+                        <p>Taxes & Fees: ₹ <span id="tax-fee">0.00</span></p>
+                        <h4>Total Payable: ₹ <span id="total-fare">0.00</span></h4>
+                    </div>
+
+                    <button type="submit" class="btn primary">Proceed to Payment</button>
+                </form>
+            </section>
+            
+            <section id="step-payment" class="flow-step" style="display: none;">
+                <button class="btn secondary back-btn" data-step="3"> &larr; Back to Passengers</button>
+                <h2>4. Payment Gateway</h2>
+                <p>Total Amount: <strong>₹<span id="total-fare-payment">0.00</span></strong></p>
+                <form id="payment-form">
+                    <h3 style="margin-top: 20px;">Select Payment Method</h3>
+                    <div class="input-group">
+                        <input type="radio" name="payment-method" value="upi" id="pay-upi" checked> <label for="pay-upi" class="inline-label">UPI / BHIM</label>
+                        <input type="radio" name="payment-method" value="card" id="pay-card"> <label for="pay-card" class="inline-label">Credit/Debit Card</label>
+                    </div>
+                    
+                    <h4 style="margin-top: 20px;">UPI Payment</h4>
+                    <div class="input-group">
+                        <label for="payment-upi">Enter UPI ID:</label>
+                        <input type="text" id="payment-upi" placeholder="name@bankname">
+                    </div>
+
+                    <h4 style="margin-top: 20px;">Card Details (Simulated)</h4>
+                    <div class="input-group"><label for="payment-card-num">Card Number:</label><input type="text" id="payment-card-num" placeholder="16 digits"></div>
+                    <div class="input-group" style="display: flex; gap: 20px;">
+                        <div style="flex: 1;"><label for="payment-card-expiry">Expiry (MM/YY):</label><input type="text" id="payment-card-expiry" placeholder="MM/YY"></div>
+                        <div style="flex: 1;"><label for="payment-card-cvv">CVV:</label><input type="password" id="payment-card-cvv" placeholder="3 or 4 digits"></div>
+                    </div>
+
+                    <button type="submit" class="btn primary">Pay Now</button>
+                </form>
+            </section>
+        </div>
+
+    </main>
+    <script src="login.js"></script>
+</body>
+</html>
